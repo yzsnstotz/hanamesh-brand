@@ -270,10 +270,13 @@ function clear(state) {
 async function appearance(page, spec, palette) {
   if (!spec.locators) await bindPresentation(page, spec);
   return ui('actual brand appearance', async () => {
-  for (const [slot, text] of slots.map((slot, index) => [slot, ['H', 'HanaMesh', 'H'][index]])) {
+  for (const [slot, text] of slots.map((slot, index) => [slot, ['', 'HanaMesh', ''][index]])) {
     const node = page.locator(spec.locators[slot]);
     assert.equal(await node.count(), 1, 'visible slot occupant ' + slot);
     assert.ok(await node.isVisible()); assert.equal((await node.textContent()).trim(), text);
+    if (!text) assert.ok(await node.evaluate(el => [el, ...el.querySelectorAll('span[aria-hidden="true"]')]
+      .some(mark => getComputedStyle(mark).backgroundImage.startsWith('conic-gradient(from 200deg,'))),
+    'rendered rainbow mark ' + slot);
   }
   const color = await page.locator(spec.locators.themeRoot).evaluate(node =>
     getComputedStyle(node).getPropertyValue('--dsw-alias-state-business-primary').trim());
@@ -344,7 +347,8 @@ async function bindPresentation(page, spec) { return ui('observe actual brand co
       return 'body > ' + parts.join(' > ');
     };
     const spans = [...document.querySelectorAll('span')];
-    const mark = size => spans.filter(el => el.textContent === 'H' && el.style.display === 'inline-grid'
+    const mark = size => spans.filter(el => el.getAttribute('aria-hidden') === 'true' && el.textContent === ''
+      && getComputedStyle(el).backgroundImage.startsWith('conic-gradient(from 200deg,')
       && el.style.width === size + 'px');
     const names = spans.filter(el => el.childElementCount === 0 && el.textContent === 'HanaMesh' && el.closest('[aria-hidden="true"]'));
     const marks = [mark(24), names, mark(34)];

@@ -4,14 +4,15 @@ import type {BrandFailure} from './index.ts';
 /** Presentation supplied by both sidebar and conversation hero hosts. */
 export interface BrandMarkProps {size: number; className?: string}
 
-/** The purple H mark from the previous HanaMesh fork, as a slot occupant. */
+/** The HanaMesh rainbow mark shared by the sidebar and conversation hero. */
 export function HanaMeshMark({size, className}: BrandMarkProps) {
   return createElement('span', {
     'aria-hidden': true, className,
-    style: {display: 'inline-grid', placeItems: 'center', width: size, height: size,
-      borderRadius: Math.round(size * 0.28), background: '#7059e8', color: '#fff',
-      fontFamily: 'system-ui, sans-serif', fontSize: Math.round(size * 0.56), fontWeight: 700},
-  }, 'H');
+    style: {
+      display: 'inline-block', width: size, height: size, borderRadius: size * 11 / 40,
+      background: 'conic-gradient(from 200deg,#59d9eb,#a77bff,#ff6aa8,#ffb347,#b8f06a,#59d9eb)',
+    },
+  });
 }
 
 export function HanaMeshName() { return createElement('span', null, 'HanaMesh'); }

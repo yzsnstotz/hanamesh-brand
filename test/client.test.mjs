@@ -75,9 +75,9 @@ test('preserves every pre-existing theme layer without adding a brand layer', ()
 });
 test('brand mark respects host size/class and name contains HanaMesh', () => {
   const mark = HanaMeshMark({size: 40, className: 'hero-mark'});
-  assert.equal(mark.props.children, 'H'); assert.equal(mark.props.className, 'hero-mark');
+  assert.equal(mark.props.children, undefined); assert.equal(mark.props.className, 'hero-mark');
   assert.equal(mark.props.style.width, 40); assert.equal(mark.props.style.height, 40);
-  assert.equal(mark.props.style.fontSize, 22);
+  assert.equal(mark.props.style.borderRadius, 11);
   assert.equal(HanaMeshName().props.children, 'HanaMesh');
 });
 test('setup failure rolls back earlier contributions and preserves the cause', () => {
@@ -99,7 +99,7 @@ test('distribution declares client presentation, a profile bundle, and target pe
 });
 
 // I25/B04 SOURCE/FIXTURE: assert the actual plugin never writes the host theme.
-test('brand keeps its purple mark local without registering any global theme layer', () => {
+test('brand keeps its rainbow mark local without registering any global theme layer', () => {
   const h = host(slots), writes = [];
   h.ctx.theme.overrideTokens = (...args) => { writes.push(args); return () => {}; };
   apply(h.ctx);
@@ -107,7 +107,10 @@ test('brand keeps its purple mark local without registering any global theme lay
     assert.equal(writes.length, 0, 'Brand must not call the host global token override API');
     assert.equal(h.layers.size, 0);
     const mark = h.entries.get(slots[0]).component({size: 24});
-    assert.equal(mark.props.style.background, '#7059e8', 'brand color is confined to its own mark');
+    assert.equal(mark.props.style.background, 'conic-gradient(from 200deg,#59d9eb,#a77bff,#ff6aa8,#ffb347,#b8f06a,#59d9eb)', 'brand color is confined to its own mark');
+    assert.equal(mark.props.style.borderRadius, 24 * 11 / 40);
+    assert.equal(mark.props.children, undefined);
+    assert.equal(mark.props['aria-hidden'], true);
   } finally { h.unload(); }
 });
 test('theme preservation includes business-primary and detects an external change instead of exempting it', () => {

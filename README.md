@@ -29,8 +29,8 @@
 
 HanaMesh 的客户端品牌插件，提供 `dsh.client` 和可安装的 `dsh.bundle` profile 层。包根的空 `apply()` 仅供 Host Loader 激活元数据，没有业务服务。安装后的启用范围由 profile 的 bundle 列表决定；本仓不修改 DMG 预装、网站或用户 profile。
 
-- 注册 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark`，使用旧 fork 的紫色 H 标和 HanaMesh 名称。
-- 品牌紫色只在本插件 H 标组件自身使用；不调用 `theme.overrideTokens()`，不覆盖工作台 business-primary。宿主主题仅通过公开 getTheme 只读核验，包含 business-primary 的全部 token 无豁免；其它插件与工作台保持原样。
+- 注册 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark`，使用七彩标志和 HanaMesh 名称。
+- 七彩渐变只在本插件标志组件内使用；不调用 `theme.overrideTokens()`，不覆盖工作台 business-primary。宿主主题仅通过公开 getTheme 只读核验，包含 business-primary 的全部 token 无豁免；其它插件与工作台保持原样。
 - `owned.themeLayers` 保留为兼容诊断字段，当前恒为 0。
 - 在 `hanamesh.brand` namespace 注册中英文首页文案；卸载注销字典。
 - 使用声明感知的 `slots.inject()`，跟随宿主槽位声明、注销及重新声明。
@@ -119,7 +119,7 @@ npm run build
 
 ## 静态资产（B17 I1）
 
-H 使用的静态图形路径、格式、摘要、来源及许可未定项见 [ASSETS.md](ASSETS.md)，机器可读说明为公开 `@hanamesh/brand/assets/manifest.json`。两份原始 SVG 随正常包交付，当前品牌槽组件与运行行为保持原样。
+H 使用的静态图形路径、格式、摘要、来源及素材归属见 [ASSETS.md](ASSETS.md)，机器可读说明为公开 `@hanamesh/brand/assets/manifest.json`。两份七彩矢量 SVG 随正常包交付，用于静态素材消费。
 
 ## 发布检查：平台依赖闭包（不可关闭）
 

@@ -1,49 +1,39 @@
 {
   "schemaVersion": 1,
   "provenance": {
-    "repository": "https://github.com/yzsnstotz/hanamesh-desktop-electron.git",
-    "sourceCommit": "60efccc00c6a160bf9bddd0d137de14946a5e69a",
-    "observedCommit": "ab3790222c543d9cabe9c9d8fa830f91aa57dc3d",
-    "transformation": "none; byte-for-byte copy"
+    "repository": "https://github.com/yzsnstotz/hanamesh-web-market.git",
+    "sourceRef": "v0.2.0-rc.261",
+    "sourcePath": "web/src/pages/home-redesign.css",
+    "transformation": "WCD1 Round 2: render the home-page CSS gradient as clipped, overlapping SVG sectors",
+    "masterSha256": "d0cd662b6b04741e1fbc7b4e64ae3b7f32b1b90712dabd15e4c156ed44b24630"
   },
   "license": {
-    "status": "unknown",
+    "status": "project-owned",
     "spdx": null,
-    "sourceRepositoryLicense": "MIT",
-    "sourceRepositoryCopyright": "Copyright (c) 2026 DeepSeek",
+    "copyright": "Copyright (c) 2026 HanaMesh contributors",
     "notice": "./assets/source-license.txt",
-    "scope": "Source repository declares MIT; no separate asset-specific or embedded-image grant was found. Brand package MIT metadata is not proof of rights to these assets."
+    "scope": "HanaMesh-owned artwork. Package code licensing does not grant rights to the graphic or mark."
   },
   "assets": [
     {
       "path": "assets/favicon.svg",
-      "sourcePath": "packaging/assets/favicon.svg",
+      "sourcePath": "client-brand/assets/favicon.svg",
       "mediaType": "image/svg+xml",
       "width": 512,
       "height": 512,
-      "embeddedImage": {
-        "mediaType": "image/png",
-        "width": 512,
-        "height": 512
-      },
-      "bytes": 6256,
-      "sha256": "a502bc6cd5f95f32bbd2716a884f974f524e483c49b50798b0443adc7f232039",
-      "integrity": "sha512-MsrsFHhHCtxNTOHRSqmc2BW5eOlDYq3QLJRvJf+VnnQUEJPx1pUIJBP8m5nMsi2CiboXxGTIPfL+f6rtipOmXQ=="
+      "bytes": 23516,
+      "sha256": "c01be043cca205cfad55eb219c2b6ba6ba90ab14413ff198cffd27dc6084a29d",
+      "integrity": "sha512-HP9KPQY9lVzzH12XXBtONJKOTx8bwHhwl6cKeMf8uxC+5/j1o3p3eTtZgWKj2SvsYAmSHtaSmQD30B66IbBhrQ=="
     },
     {
       "path": "assets/welcome-brand.svg",
-      "sourcePath": "packaging/assets/welcome-brand.svg",
+      "sourcePath": "client-brand/assets/welcome-brand.svg",
       "mediaType": "image/svg+xml",
       "width": 472,
       "height": 40,
-      "embeddedImage": {
-        "mediaType": "image/png",
-        "width": 512,
-        "height": 512
-      },
-      "bytes": 6430,
-      "sha256": "90d9fab4ffad1d7b1b5905b75eccce9836391cfd258a03162f74e81a805c3cf7",
-      "integrity": "sha512-egHvmGmPg6MZUAnFgClqiREHYST5lCJw7W9ddoaLOyJWTjQm1UzXYMoaGNViTwC7eEDM4mJ/n9FRPznnpQPMkg=="
+      "bytes": 21621,
+      "sha256": "2b7efe24c867629329ced8a4ed0f7bd9cffec453829b486bc5eafddc6f6fe239",
+      "integrity": "sha512-FZHCSvpF/FSAyw4D9ojwLNdn4c+HLndZwKMWfil27OJhWqOQmoFMLbHY+7fk5WJ/N3/ImgpBeRW5G/k4fxWhTg=="
     }
   ]
 }

@@ -72,7 +72,10 @@ try {
   // FIXTURE: declaration owner uses the three publicly declared provider slot shapes.
   const declare=()=>ctx.slots.register({name:'root',children:Object.fromEntries(keys.map(k=>[k,{kind:'single',scope:'root'}]))},()=>null);
   let shell=declare();
-  const entries=keys.map(key=>({key,entries:ctx.slots.entriesOfSlot(key).map(e=>({options:e.options,child:e.component({size:34}).props.children}))}));
+  const entries=keys.map(key=>({key,entries:ctx.slots.entriesOfSlot(key).map(e=>{
+   const {children,style}=e.component({size:34}).props;
+   return {options:e.options,child:children??null,background:style?.background??null};
+  })}));
   const activeColor=theme.getTheme().active.tokens['--dsw-alias-state-business-primary'];
   const english=locale.bind('hanamesh.brand')('hero.headline');locale.setLocale('zh');
   const chinese=locale.bind('hanamesh.brand')('hero.headline');
@@ -94,6 +97,8 @@ try {
  assert.equal(result.darkColor,'#445566');assert.equal(result.chinese,'HanaMesh，让创造相连');
  assert.equal(result.removedDictionary,'hero.headline');assert.equal(result.originalHeadline,'探索未知');
  assert.deepEqual(result.afterUnload,[0,0,0]);assert.equal(result.remainingSettingsSubscribers,0);
- assert.deepEqual(result.entries.map(e=>e.entries.map(x=>x.child)),[['H'],['HanaMesh'],['H']]);
+ assert.deepEqual(result.entries.map(e=>e.entries.map(x=>x.child)),[[null],['HanaMesh'],[null]]);
+ const mark='conic-gradient(from 200deg,#59d9eb,#a77bff,#ff6aa8,#ffb347,#b8f06a,#59d9eb)';
+ assert.deepEqual(result.entries.map(e=>e.entries.map(x=>x.background)),[[mark],[null],[mark]]);
  assert.equal(errors.length,0);assert.equal(result.reactVersion,'18.3.1');
 } finally {await browser?.close();await new Promise(r=>server.close(r));}
