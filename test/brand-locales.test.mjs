@@ -4,7 +4,6 @@ import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 
 const root = new URL('../packages/hanamesh-brand-locales/', import.meta.url);
-const brand = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const manifest = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
 const registrations = [];
 const source = await readFile(new URL(manifest.exports['./client'], root), 'utf8');
@@ -43,7 +42,8 @@ function fixture() {
 test('the independent DSH bundle adds three owned languages and leaves shipped languages intact on unload', () => {
   assert.equal(registrations.length, 1);
   assert.equal(registrations[0].id, '@hanamesh/brand-locales');
-  assert.equal(manifest.version, brand.version);
+  assert.equal(manifest.name, '@hanamesh/brand-locales');
+  assert.equal(manifest.version, '0.2.0');
   assert.deepEqual(Array.from(client.inject), ['locale']);
   const runtime = fixture();
   client.apply(runtime.ctx);

@@ -1,12 +1,14 @@
 import {build} from 'esbuild';
+import semver from 'semver';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 
 const root = new URL('../', import.meta.url);
 const locales = new URL('packages/hanamesh-brand-locales/', root);
 const manifest = JSON.parse(await readFile(new URL('package.json', locales), 'utf8'));
-const brand = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
-if (manifest.version !== brand.version) throw Error('Brand locale output version differs from Brand');
+if (manifest.name !== '@hanamesh/brand-locales' || semver.valid(manifest.version) !== manifest.version) {
+  throw Error('Invalid independent Brand locale package identity');
+}
 
 await build({
   entryPoints: [fileURLToPath(new URL('client.mjs', locales))],
