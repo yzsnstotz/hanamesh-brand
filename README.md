@@ -29,8 +29,8 @@
 
 HanaMesh 的客户端品牌插件，提供 `dsh.client` 和可安装的 `dsh.bundle` profile 层。包根的空 `apply()` 仅供 Host Loader 激活元数据，没有业务服务。安装后的启用范围由 profile 的 bundle 列表决定；本仓不修改 DMG 预装、网站或用户 profile。
 
-- 注册 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark`，使用旧 fork 的紫色 H 标和 HanaMesh 名称。
-- 品牌紫色只在本插件 H 标组件自身使用；不调用 `theme.overrideTokens()`，不覆盖工作台 business-primary。宿主主题仅通过公开 getTheme 只读核验，包含 business-primary 的全部 token 无豁免；其它插件与工作台保持原样。
+- 注册 `sidebar.brand.mark`、`sidebar.brand.name`、`conversation.hero.brand.mark`，使用七彩标志和 HanaMesh 名称。
+- 七彩渐变只在本插件标志组件内使用；不调用 `theme.overrideTokens()`，不覆盖工作台 business-primary。宿主主题仅通过公开 getTheme 只读核验，包含 business-primary 的全部 token 无豁免；其它插件与工作台保持原样。
 - `owned.themeLayers` 保留为兼容诊断字段，当前恒为 0。
 - 在 `hanamesh.brand` namespace 注册中英文首页文案；卸载注销字典。
 - 使用声明感知的 `slots.inject()`，跟随宿主槽位声明、注销及重新声明。
@@ -119,17 +119,17 @@ npm run build
 
 ## 静态资产（B17 I1）
 
-H 使用的静态图形路径、格式、摘要、来源及许可未定项见 [ASSETS.md](ASSETS.md)，机器可读说明为公开 `@hanamesh/brand/assets/manifest.json`。两份原始 SVG 随正常包交付，当前品牌槽组件与运行行为保持原样。
+H 使用的静态图形路径、格式、摘要、来源及素材归属见 [ASSETS.md](ASSETS.md)，机器可读说明为公开 `@hanamesh/brand/assets/manifest.json`。两份七彩矢量 SVG 随正常包交付，用于静态素材消费。
 
 ## 发布检查：平台依赖闭包（不可关闭）
 
-本次接线草稿保留产品版本 `0.2.0`，仅供开发检查。版本归并待定，暂不可独立合入或发布。定版后须重新冻结检查并复审。
+本次开发候选为 `0.2.2`，保留已发布 `0.2.1` 的彩虹资产和语言包独立版本规则。`@hanamesh/brand-locales` 仍为 `0.2.0`。发布前须按合批提交复审并核验产品包。
 
 `DSH_PNPM_PLATFORM_CLOSURE` 是不可关闭的正确性不变量。历史 DSH 内置 pnpm 11.7.0 位于 pnpm#12297 影响范围，修复收录于 11.23.0。正常 tarball、bundled 包和锁定安装闭包中的根及必需路径含 os/cpu/libc 时以 `PLATFORM_FIELD` 拒绝。可选平台子图按 `optional-platform-paths-v1` 核全部平台工件及锁，缺证据仍拒绝。即使子图完整，平台元数据和强 SRI 也不能单独证明安装进程会退出。带平台字段的可选子图还需按 `dsh-pnpm-platform-exit-v1` 明确给出已验证的 DSH/pnpm 安装目标。Brand 未传目标矩阵，这种情况报 `INSTALLATION_TARGETS_REQUIRED`，不从检查机推断，也不沿用其他包的目标。
 
 运行 `npm run release:check` 正常打包并检查；发布仅用 `npm run release:publish`，发布已检查的同一 tarball。直接目录 npm publish 会被 prepublishOnly 明确拒绝。开发工具 `@hanamesh/release-platform-gate` 仅 devDependency，先按接线请求复制经 SHA 固定的正常工具包并更新冻结锁；CI 必须接入这个发布门。详细输出包含不可关闭的原因、正常包/锁 SHA 和扫描路径；absent optional peer 按 npm 定义列明，不等同 optionalDependencies。
 
-开发依赖 `@hanamesh/release-platform-gate` **0.1.13** 来自 `hanamesh-docs/tools/release-platform-gate` 的 main 提交 `620820e73f958fb14a9fd86e2036319be842560b`。归档 SHA256 为 `42f9cbb8bc22e21f030430a4733fbecb2ef5b7ae2e50aa71a15ae44974585937`，文件摘要见 `vendor/release-platform-gate.json`。本工具不进入运行时。文档仓 [TLG13 独审记录](https://github.com/yzsnstotz/hanamesh-docs/blob/80dc879eec9b9b0c01d84f1bd711103bddc65b7c/prd/2026-12-15-TLG13独审.md)（`80dc879eec9b9b0c01d84f1bd711103bddc65b7c:prd/2026-12-15-TLG13独审.md`）确认上述源码增量及工具包 **PASS**。记录已推至 [PR #32](https://github.com/yzsnstotz/hanamesh-docs/pull/32)，接线时尚未合入。该结论不覆盖本仓产品包。
+开发依赖 `@hanamesh/release-platform-gate` **0.1.13** 来自 `hanamesh-docs/tools/release-platform-gate` 的 main 提交 `620820e73f958fb14a9fd86e2036319be842560b`。归档 SHA256 为 `42f9cbb8bc22e21f030430a4733fbecb2ef5b7ae2e50aa71a15ae44974585937`，文件摘要见 `vendor/release-platform-gate.json`。本工具不进入运行时。文档仓 [TLG13 独审记录](https://github.com/yzsnstotz/hanamesh-docs/blob/80dc879eec9b9b0c01d84f1bd711103bddc65b7c/prd/2026-12-15-TLG13独审.md)（`80dc879eec9b9b0c01d84f1bd711103bddc65b7c:prd/2026-12-15-TLG13独审.md`）确认上述源码增量及工具包 **PASS**。记录已通过 [PR #32](https://github.com/yzsnstotz/hanamesh-docs/pull/32) 合入。该结论不覆盖本仓产品包。
 
 `npm run release:publish` 会在本次调用内重新打包、检查并复核 SHA，再以 `--tag next` 发布该归档。用户级配置由 `--userconfig ~/.config/hanamesh/npmrc-publish` 指定，项目、全局和环境配置仍按 npm 规则生效。满 24 小时后，编排的独立任务仅在版本仍挂 `next`、为稳定版且比已有可比较的 `latest` 更新等条件满足时才提升到 `latest`。
 

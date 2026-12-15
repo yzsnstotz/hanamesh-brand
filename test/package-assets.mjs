@@ -10,9 +10,9 @@ assert.ok(option >= 0 && process.argv[option + 1], 'PACKAGE_CONSUMER_REQUIRED: p
 const require = createRequire(resolve(process.argv[option + 1], 'package.json'));
 const pkg = require('@hanamesh/brand/package.json');
 const manifest = JSON.parse(await readFile(require.resolve('@hanamesh/brand/assets/manifest.json')));
-assert.equal(manifest.license.status, 'unknown');
+assert.equal(manifest.license.status, 'project-owned');
 assert.equal(manifest.license.spdx, null);
-assert.equal(manifest.license.sourceRepositoryLicense, 'MIT');
+assert.equal(manifest.license.copyright, 'Copyright (c) 2026 HanaMesh contributors');
 assert.equal(manifest.assets.length, 2);
 const assets = [];
 for (const row of manifest.assets) {
@@ -24,8 +24,8 @@ for (const row of manifest.assets) {
   assert.equal('sha512-' + createHash('sha512').update(bytes).digest('base64'), row.integrity);
   assets.push({specifier, bytes: bytes.length, sha256: row.sha256, integrity: row.integrity});
 }
-assert.match(await readFile(require.resolve('@hanamesh/brand/assets/source-license.txt'), 'utf8'), /Copyright \(c\) 2026 DeepSeek/);
-assert.match(await readFile(require.resolve('@hanamesh/brand/ASSETS.md'), 'utf8'), /unknown/);
+assert.match(await readFile(require.resolve('@hanamesh/brand/assets/source-license.txt'), 'utf8'), /Copyright \(c\) 2026 HanaMesh contributors/);
+assert.match(await readFile(require.resolve('@hanamesh/brand/ASSETS.md'), 'utf8'), /HanaMesh 自有素材/);
 const metadata = require('@hanamesh/brand');
 assert.equal(typeof metadata.apply, 'function');
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');

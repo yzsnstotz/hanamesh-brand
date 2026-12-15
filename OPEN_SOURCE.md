@@ -44,7 +44,7 @@ D-79 开发验证驱动追加：playwright-core **1.56.0**，Apache-2.0，来源
 
 ## 静态品牌文件来源
 
-`assets/favicon.svg`、`assets/welcome-brand.svg` 原样来自 HanaMesh Desktop 的 `packaging/assets/`，精确来源提交和摘要见 [ASSETS.md](ASSETS.md) 与 `assets/manifest.json`。来源仓 MIT / DeepSeek LICENSE 原文保留在 `assets/source-license.txt`。资产本身及内嵌 PNG 未发现独立授权，许可状态为 unknown；本包 MIT 声明不推定图形授权或商标权。此项待编排确认，无新增字体或依赖。
+`assets/favicon.svg`、`assets/welcome-brand.svg` 采用 HanaMesh 自有七彩标志。来源与摘要见 [ASSETS.md](ASSETS.md) 和 `assets/manifest.json`，随包归属说明位于 `assets/source-license.txt`。仓内 [旧标志归档](archive/2026-12-04-bw-mark/README.md) 保存原黑白素材的未知许可记录与 DeepSeek 来源声明。
 
 ## HanaMesh Desktop language pack
 
