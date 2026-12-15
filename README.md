@@ -123,16 +123,18 @@ H 使用的静态图形路径、格式、摘要、来源及许可未定项见 [A
 
 ## 发布检查：平台依赖闭包（不可关闭）
 
-`DSH_PNPM_PLATFORM_CLOSURE` 是正确性不变量，Mac/Windows/Linux 同样适用：DSH 自带 pnpm 11.7.0 处理不适用平台 optional 子包时可能安装完不退出，导致 DSH 持续等待。正常 tarball、bundled 包及完整锁定依赖闭包发现 os/cpu/libc 字段或平台子包 optionalDependencies 即拒绝，报具体包名/路径；缺闭包证据也拒绝。不能以开关、超时、重试、omit-optional 或静默兜底绕过；应改用单包内含多平台文件的中立依赖。
+本次接线草稿保留产品版本 `0.2.0`，仅供开发检查。版本归并待定，暂不可独立合入或发布。定版后须重新冻结检查并复审。
+
+`DSH_PNPM_PLATFORM_CLOSURE` 是不可关闭的正确性不变量。历史 DSH 内置 pnpm 11.7.0 位于 pnpm#12297 影响范围，修复收录于 11.23.0。正常 tarball、bundled 包和锁定安装闭包中的根及必需路径含 os/cpu/libc 时以 `PLATFORM_FIELD` 拒绝。可选平台子图按 `optional-platform-paths-v1` 核全部平台工件及锁，缺证据仍拒绝。即使子图完整，平台元数据和强 SRI 也不能单独证明安装进程会退出。带平台字段的可选子图还需按 `dsh-pnpm-platform-exit-v1` 明确给出已验证的 DSH/pnpm 安装目标。Brand 未传目标矩阵，这种情况报 `INSTALLATION_TARGETS_REQUIRED`，不从检查机推断，也不沿用其他包的目标。
 
 运行 `npm run release:check` 正常打包并检查；发布仅用 `npm run release:publish`，发布已检查的同一 tarball。直接目录 npm publish 会被 prepublishOnly 明确拒绝。开发工具 `@hanamesh/release-platform-gate` 仅 devDependency，先按接线请求复制经 SHA 固定的正常工具包并更新冻结锁；CI 必须接入这个发布门。详细输出包含不可关闭的原因、正常包/锁 SHA 和扫描路径；absent optional peer 按 npm 定义列明，不等同 optionalDependencies。
 
-开发依赖 `@hanamesh/release-platform-gate` **0.1.13** 来自 `hanamesh-docs/tools/release-platform-gate` 的 main 提交 `620820e73f958fb14a9fd86e2036319be842560b`。归档 SHA256 为 `42f9cbb8bc22e21f030430a4733fbecb2ef5b7ae2e50aa71a15ae44974585937`，文件摘要见 `vendor/release-platform-gate.json`。本工具不进入运行时。旧版审查记录只适用于旧版，新版待独审。
+开发依赖 `@hanamesh/release-platform-gate` **0.1.13** 来自 `hanamesh-docs/tools/release-platform-gate` 的 main 提交 `620820e73f958fb14a9fd86e2036319be842560b`。归档 SHA256 为 `42f9cbb8bc22e21f030430a4733fbecb2ef5b7ae2e50aa71a15ae44974585937`，文件摘要见 `vendor/release-platform-gate.json`。本工具不进入运行时。文档仓 [TLG13 独审记录](https://github.com/yzsnstotz/hanamesh-docs/blob/80dc879eec9b9b0c01d84f1bd711103bddc65b7c/prd/2026-12-15-TLG13独审.md)（`80dc879eec9b9b0c01d84f1bd711103bddc65b7c:prd/2026-12-15-TLG13独审.md`）确认上述源码增量及工具包 **PASS**。记录已推至 [PR #32](https://github.com/yzsnstotz/hanamesh-docs/pull/32)，接线时尚未合入。该结论不覆盖本仓产品包。
 
-发布时，`npm run release:publish` 通过专用发布配置将同一份受检归档发到 `--tag next`。满 24 小时后由编排的独立任务提升到 `latest`。
+`npm run release:publish` 会在本次调用内重新打包、检查并复核 SHA，再以 `--tag next` 发布该归档。用户级配置由 `--userconfig ~/.config/hanamesh/npmrc-publish` 指定，项目、全局和环境配置仍按 npm 规则生效。满 24 小时后，编排的独立任务仅在版本仍挂 `next`、为稳定版且比已有可比较的 `latest` 更新等条件满足时才提升到 `latest`。
 
 有限依赖形态合同为正常开发工具包中的 `DEPENDENCY_SHAPES.md`（dependency-shapes-v1）：支持 registry/git/file/link/tarball/workspace/bundled/vendor 的明确子集，不能当作 npm/pnpm 的无限全集。合同外一律 `UNSUPPORTED_DEPENDENCY_SHAPE`，逐项公开 `package/path/shape/why/action/contract`；缓存、bundle、环境变量或额外 CLI 开关都不能绕过准入。已知缺证据、冻结漂移、完整性和平台违规仍各自具名拒绝，不能以“任意失败”代替正确理由。
 
-发布说明：DSH 内置 pnpm 11.7.0 处理不适用平台 optional 子包时可能安装后不退出，使 DSH 一直等安装结束；因此本门是正确性不变量（`disableable:false`），没有关闭开关。所有 OS/CPU/libc 都必须具备平台中立的完整安装依赖闭包，不能用本机已装、omit-optional、ignore-scripts、超时、重试、放宽断言或改客户端代替。每次 PASS/FAIL 的 JSON/receipt 都包含触发背景和不能关闭的 reason；release:check 正常 pack，release:publish 只发布同一已检查且再核 SHA 的 tar。源码目录发布由 prepublishOnly 拒绝，CI 的 verify:pack/preflight 必经该门；无可失败 job 或旁路入口。
+每次 PASS/FAIL 的 JSON 都写明触发原因和 `disableable:false`。不能用本机已装、omit-optional、ignore-scripts、超时、重试、放宽断言或改客户端代替完整检查。CI 的 preflight 必经该门，无可失败 job 或旁路入口。
 
 历史 0.1.9 的提供方 main 提交 `13ec0db3bc6aa6b6235f2105d3f0a6b998855ff5`，与 R2 审过的 0.1.9 正常包6载荷逐字一致；旧版审查指针见 `vendor/release-platform-gate.json` 的 `previousReview`。

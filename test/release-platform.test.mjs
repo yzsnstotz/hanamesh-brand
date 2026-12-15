@@ -2,8 +2,21 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import {r
 const root=fileURLToPath(new URL('../',import.meta.url)),pkg=JSON.parse(readFileSync(join(root,'package.json'))),app=pkg.name==='@hanamesh/dsh-app-host',lock=app?'pnpm-lock.yaml':'package-lock.json';
 const sha='42f9cbb8bc22e21f030430a4733fbecb2ef5b7ae2e50aa71a15ae44974585937',spec='file:vendor/hanamesh-release-platform-gate-0.1.13.tgz';
 const tool=()=>dirname(fileURLToPath(import.meta.resolve('@hanamesh/release-platform-gate')));
-function receipt(r){assert.ok(r.stdout.trim(),'structured output: '+r.stderr);const v=JSON.parse(r.stdout);assert.equal(v.invariant,'DSH_PNPM_PLATFORM_CLOSURE');assert.equal(v.disableable,false);assert.match(v.reason,/cannot be disabled/);assert.match(v.reason,/pnpm 11\.7\.0/);assert.match(v.reason,/may not exit/);assert.equal(v.dependencyShapeContract?.id,'dependency-shapes-v1');return v}
-function fixture(extra={}){const dir=mkdtempSync(join(tmpdir(),'hm-gate019-'));writeFileSync(join(dir,'.run-state.json'),'{"session":"I","scope":"synthetic release gate negative","keep":true}\n');mkdirSync(join(dir,'package'));const manifest={name:'hm-gate-fixture',version:'1.0.0',...extra};writeFileSync(join(dir,'package/package.json'),JSON.stringify(manifest));const archive=join(dir,'fixture.tgz'),frozen=join(dir,'package-lock.json');const r=spawnSync('/usr/bin/tar',['-czf',archive,'-C',dir,'package'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);writeFileSync(frozen,JSON.stringify({name:manifest.name,version:manifest.version,lockfileVersion:3,packages:{'':manifest}}));return {dir,archive,frozen}}
+function receipt(r){
+ assert.ok(r.stdout.trim(),'structured output: '+r.stderr);
+ const v=JSON.parse(r.stdout);
+ assert.equal(v.invariant,'DSH_PNPM_PLATFORM_CLOSURE');
+ assert.equal(v.disableable,false);
+ assert.match(v.reason,/cannot be disabled/);
+ assert.match(v.reason,/historical DSH bundled pnpm 11\.7\.0 is in the pnpm#12297 affected series \(fixed in 11\.23\.0\)/);
+ assert.match(v.reason,/Complete optional platform subgraphs require explicit, verified DSH\/pnpm installation targets/);
+ assert.match(v.reason,/metadata\/SRI alone cannot prove process exit/);
+ assert.equal(v.dependencyShapeContract?.id,'dependency-shapes-v1');
+ assert.equal(v.platformClosureContract?.id,'optional-platform-paths-v1');
+ assert.equal(v.installationRiskContract?.id,'dsh-pnpm-platform-exit-v1');
+ return v;
+}
+function fixture(extra={}){const dir=mkdtempSync(join(tmpdir(),'hm-gate0113-'));writeFileSync(join(dir,'.run-state.json'),'{"session":"I","scope":"synthetic release gate negative","keep":true}\n');mkdirSync(join(dir,'package'));const manifest={name:'hm-gate-fixture',version:'1.0.0',...extra};writeFileSync(join(dir,'package/package.json'),JSON.stringify(manifest));const archive=join(dir,'fixture.tgz'),frozen=join(dir,'package-lock.json');const r=spawnSync('/usr/bin/tar',['-czf',archive,'-C',dir,'package'],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);writeFileSync(frozen,JSON.stringify({name:manifest.name,version:manifest.version,lockfileVersion:3,packages:{'':manifest}}));return {dir,archive,frozen}}
 function run(f,extra=[],env={}){return spawnSync(process.execPath,[join(tool(),'cli.mjs'),'--tarball',f.archive,'--lockfile',f.frozen,...extra],{cwd:root,encoding:'utf8',env:{...process.env,...env}})}
 
 test('release gate pin and immutable archive provenance match reviewed main source',()=>{
@@ -26,6 +39,8 @@ test('release gate pin and immutable archive provenance match reviewed main sour
  assert.equal(provenance.reviewCommit,provenance.reviewTargetCommit);
  assert.match(provenance.reviewDocs,/^[a-f0-9]{40}$/);
  assert.notEqual(provenance.reviewDocs,provenance.previousReview.reviewDocs);
+ assert.equal(provenance.reviewDocs,'80dc879eec9b9b0c01d84f1bd711103bddc65b7c');
+ assert.equal(provenance.reviewReport,'prd/2026-12-15-TLG13独审.md');
 })
 test('release hard gate is mandatory in publishing and the normal CI package path',()=>{
  assert.equal(pkg.scripts['release:check'],'hanamesh-release check --lockfile '+lock);assert.equal(pkg.scripts['release:publish'],'hanamesh-release publish --lockfile '+lock);assert.equal(pkg.scripts.prepublishOnly,'hanamesh-release source-guard');const ci=readFileSync(join(root,'.github/workflows/ci.yml'),'utf8');assert.doesNotMatch(ci,/continue-on-error|skip-platform|disable-platform|--retry/);assert.match(ci,app?/pnpm run verify:pack/:/npm run preflight/);
