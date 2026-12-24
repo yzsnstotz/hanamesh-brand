@@ -123,7 +123,7 @@ H 使用的静态图形路径、格式、摘要、来源及素材归属见 [ASSE
 
 ## 发布检查：平台依赖闭包（不可关闭）
 
-本次开发候选为 `0.2.2`，保留已发布 `0.2.1` 的彩虹资产和语言包独立版本规则。`@hanamesh/brand-locales` 仍为 `0.2.0`。发布前须按合批提交复审并核验产品包。
+本次开发候选为 `0.2.2`，保留已发布 `0.2.1` 的彩虹资产和语言包独立版本规则。`@hanamesh/brand-locales` 独立候选为 `0.2.2`，保留三语首页标语，加上 DSH 0.3.0-rc.4 和 rc.5 支持。发布前须按合批提交复审并核验产品包。
 
 `DSH_PNPM_PLATFORM_CLOSURE` 是不可关闭的正确性不变量。历史 DSH 内置 pnpm 11.7.0 位于 pnpm#12297 影响范围，修复收录于 11.23.0。正常 tarball、bundled 包和锁定安装闭包中的根及必需路径含 os/cpu/libc 时以 `PLATFORM_FIELD` 拒绝。可选平台子图按 `optional-platform-paths-v1` 核全部平台工件及锁，缺证据仍拒绝。即使子图完整，平台元数据和强 SRI 也不能单独证明安装进程会退出。带平台字段的可选子图还需按 `dsh-pnpm-platform-exit-v1` 明确给出已验证的 DSH/pnpm 安装目标。Brand 未传目标矩阵，这种情况报 `INSTALLATION_TARGETS_REQUIRED`，不从检查机推断，也不沿用其他包的目标。
 

@@ -43,18 +43,21 @@ test('the independent DSH bundle adds three owned languages and leaves shipped l
   assert.equal(registrations.length, 1);
   assert.equal(registrations[0].id, '@hanamesh/brand-locales');
   assert.equal(manifest.name, '@hanamesh/brand-locales');
-  assert.equal(manifest.version, '0.2.0');
+  assert.equal(manifest.version, '0.2.2');
   assert.deepEqual(Array.from(client.inject), ['locale']);
   const runtime = fixture();
   client.apply(runtime.ctx);
   const expected = new Map([
-    ['ko', ['한국어', '언어']],
-    ['vi', ['Tiếng Việt', 'Ngôn ngữ']],
-    ['id', ['Bahasa Indonesia', 'Bahasa']],
+    ['ko', ['한국어', '언어', '모든 사용이 집계됩니다.']],
+    ['vi', ['Tiếng Việt', 'Ngôn ngữ', 'Mỗi lượt sử dụng đều được tính.']],
+    ['id', ['Bahasa Indonesia', 'Bahasa', 'Setiap penggunaan diperhitungkan.']],
   ]);
-  for (const [id, [label, title]] of expected) {
+  for (const [id, [label, title, headline]] of expected) {
     assert.equal(runtime.languages.get(id), label);
     assert.equal(runtime.dictionaries.get(`${id}:settings.locale`)['language.title'], title);
+    const conversation = runtime.dictionaries.get(`${id}:conversation`);
+    assert.equal(conversation['hero.headline'], headline);
+    assert.equal(conversation['hero.preview'], '');
     assert.equal([...runtime.dictionaries].filter(([name]) => name.startsWith(`${id}:`))
       .reduce((total, [, dictionary]) => total + Object.keys(dictionary).length, 0), 4109);
   }

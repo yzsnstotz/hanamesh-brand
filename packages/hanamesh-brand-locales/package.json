@@ -1,6 +1,6 @@
 {
   "name": "@hanamesh/brand-locales",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Korean, Vietnamese and Indonesian language contributions for HanaMesh Desktop",
   "type": "module",
   "exports": {
@@ -29,7 +29,7 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.2 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0"
+    "@deepseek-ai/dsh-client-locale": ">=0.2.0-rc.2 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.3.0-0 || 0.3.0-rc.4 || 0.3.0-rc.5"
   },
   "repository": {
     "type": "git",
